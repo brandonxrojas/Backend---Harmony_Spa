@@ -1,4 +1,3 @@
-
 from datetime import datetime, timezone
 
 from sqlalchemy import (
@@ -129,6 +128,24 @@ class User(Base):
     sessions = relationship(
         "UserSession",
         back_populates="user",
+        cascade="all, delete-orphan",
+        passive_deletes=True
+    )
+
+    # Relación uno a uno con el perfil del cliente
+    client_profile = relationship(
+        "ClientProfile",
+        back_populates="user",
+        uselist=False,
+        cascade="all, delete-orphan",
+        passive_deletes=True
+    )
+
+    # Relación uno a uno con el perfil del empleado
+    employee_profile = relationship(
+        "EmployeeProfile",
+        back_populates="user",
+        uselist=False,
         cascade="all, delete-orphan",
         passive_deletes=True
     )
